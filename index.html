@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poupa&amp;Cia Logistics PRO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f14;
+  --surface:#161920;
+  --surface2:#1e222d;
+  --border:#2a2f3e;
+  --accent:#f5a623;
+  --accent2:#00e5a0;
+  --danger:#ff4757;
+  --text:#e8eaf0;
+  --muted:#6b7280;
+  --radius:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Barlow',sans-serif;
+  font-weight:400;
+  padding-bottom:84px;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:200;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:13px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;font-size:21px;letter-spacing:1px;
+  color:var(--text);display:flex;align-items:center;gap:8px;
+}
+.logo span{color:var(--accent);}
+.logo-icon{
+  width:30px;height:30px;background:var(--accent);
+  border-radius:7px;display:flex;align-items:center;
+  justify-content:center;font-size:15px;
+}
+.badge{
+  background:var(--accent2);color:#0d0f14;
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:10px;letter-spacing:1.5px;
+  padding:3px 8px;border-radius:20px;
+}
+
+/* CONTAINER / PAGES */
+.container{padding:14px;}
+.page{display:none;}
+.active{display:block;animation:fadeUp .22s ease;}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* PAGE TITLE */
+.page-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:26px;letter-spacing:.5px;
+  margin-bottom:14px;color:var(--text);
+}
+.page-title span{color:var(--accent);}
+
+/* STATS */
+.stats{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:10px;margin-bottom:14px;
+}
+.stat{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px;
+  position:relative;overflow:hidden;transition:border-color .2s;
+}
+.stat::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+}
+.stat:nth-child(1)::before{background:var(--accent);}
+.stat:nth-child(2)::before{background:var(--danger);}
+.stat:nth-child(3)::before{background:var(--accent2);}
+.stat:nth-child(4)::before{background:#7c83f5;}
+.stat h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;font-size:34px;line-height:1;color:var(--text);
+}
+.stat p{
+  font-size:10px;font-weight:600;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--muted);margin-top:4px;
+}
+
+/* LIVE PANEL */
+.live-panel{
+  background:linear-gradient(135deg,var(--surface) 0%,var(--surface2) 100%);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:12px 16px;
+  margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.live-info{display:flex;flex-direction:column;gap:2px;}
+.live-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:13px;letter-spacing:1px;
+  color:var(--accent);text-transform:uppercase;
+}
+.live-clock{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;font-size:24px;color:var(--text);letter-spacing:0.5px;
+}
+.live-status{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--text);}
+.pulse-dot{
+  width:10px;height:10px;background-color:var(--accent2);
+  border-radius:50%;
+  box-shadow:0 0 0 0 rgba(0,229,160,0.7);
+  animation:pulseSystem 1.6s infinite;
+}
+@keyframes pulseSystem{
+  0%{transform:scale(0.95);box-shadow:0 0 0 0 rgba(0,229,160,0.7);}
+  70%{transform:scale(1);box-shadow:0 0 0 8px rgba(0,229,160,0);}
+  100%{transform:scale(0.95);box-shadow:0 0 0 0 rgba(0,229,160,0);}
+}
+
+/* CARD */
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:15px;margin-bottom:13px;
+}
+.card-header{
+  display:flex;align-items:center;
+  justify-content:space-between;margin-bottom:12px;
+}
+.card-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:15px;letter-spacing:1px;
+  text-transform:uppercase;color:var(--text);
+  display:flex;align-items:center;gap:8px;
+}
+
+/* BUSCA MELHORADA - COMÉRCIOS DOURADOS */
+.cat-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+  margin-bottom:14px;
+}
+.cat-btn{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 8px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:'Barlow',sans-serif;
+  font-size:13px;
+  font-weight:500;
+  color:var(--text);
+  transition:all .2s;
+  text-align:left;
+}
+.cat-btn:active,
+.cat-btn.ativa{
+  border-color:var(--accent);
+  background:rgba(245,166,35,0.1);
+  color:var(--accent);
+}
+.cat-btn .cat-emoji{font-size:18px;flex-shrink:0;}
+.cat-btn .cat-label{line-height:1.2;font-size:12px;}
+.cat-btn .cat-label strong{display:block;font-size:13px;}
+
+.search-section{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  margin-bottom:10px;
+}
+.search-section-title{
+  font-size:10px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:8px;
+}
+.search-row{display:flex;gap:8px;align-items:center;}
+.search-wrap{position:relative;flex:1;}
+.search-input{
+  width:100%;padding:11px 36px 11px 14px;
+  background:var(--bg);
+  border:1px solid var(--border);border-radius:8px;
+  color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.search-input:focus{
+  outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(245,166,35,.12);
+}
+.search-input::placeholder{color:var(--muted);}
+.search-clear{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:var(--muted);font-size:18px;
+  cursor:pointer;display:none;line-height:1;padding:2px;
+}
+.btn-buscar{
+  background:var(--accent);color:#0d0f14;
+  border:none;border-radius:8px;
+  padding:11px 14px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:13px;letter-spacing:1px;
+  cursor:pointer;white-space:nowrap;flex-shrink:0;
+  transition:opacity .2s;
+}
+.btn-buscar:active{opacity:.85;}
+
+.results-panel{
+  display:none;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin-bottom:12px;
+  overflow:hidden;
+  max-height:300px;
+  overflow-y:auto;
+}
+.results-panel.aberto{display:block;}
+.result-header{
+  padding:10px 14px;
+  background:rgba(245,166,35,0.08);
+  border-bottom:1px solid var(--border);
+  font-size:11px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:var(--accent);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.result-count{
+  background:var(--accent);color:#0d0f14;
+  font-size:10px;padding:2px 7px;border-radius:10px;
+}
+.result-item{
+  padding:12px 14px;
+  cursor:pointer;
+  border-bottom:1px solid var(--border);
+  transition:background .15s;
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+}
+.result-item:last-child{border-bottom:none;}
+.result-item:hover,.result-item:active{
+  background:rgba(245,166,35,0.08);
+}
+.result-icon{
+  font-size:20px;flex-shrink:0;margin-top:1px;
+}
+.result-info{flex:1;min-width:0;}
+.result-name{
+  font-weight:600;font-size:14px;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.result-addr{
+  font-size:11px;color:var(--muted);margin-top:2px;line-height:1.3;
+}
+.result-add-btn{
+  background:var(--accent2);color:#0d0f14;
+  border:none;border-radius:6px;
+  padding:6px 10px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:11px;letter-spacing:1px;
+  cursor:pointer;flex-shrink:0;
+  align-self:center;
+}
+.result-loading,.result-empty{
+  padding:18px 14px;
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+}
+.result-spinner{
+  display:inline-block;
+  width:16px;height:16px;
+  border:2px solid var(--border);
+  border-top-color:var(--accent);
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  vertical-align:middle;
+  margin-right:6px;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.already-badge{
+  background:rgba(255,71,87,0.15);color:var(--danger);
+  border:1px solid rgba(255,71,87,0.2);
+  border-radius:6px;
+  padding:5px 9px;
+  font-size:10px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;
+  flex-shrink:0;
+  align-self:center;
+}
+
+/* FILEIRA DE ENTREGAS */
+.fila-header{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:14px;letter-spacing:1px;
+  text-transform:uppercase;color:var(--muted);
+  margin:5px 0 10px 2px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.fila-count-badge{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:20px;padding:3px 10px;
+  font-size:12px;color:var(--accent);
+}
+.btn-limpar-fila{
+  background:rgba(255,71,87,0.1);color:var(--danger);
+  border:1px solid rgba(255,71,87,0.2);
+  border-radius:6px;padding:4px 10px;
+  font-size:11px;font-weight:700;letter-spacing:1px;
+  cursor:pointer;
+}
+
+.stops-list{display:flex;flex-direction:column;gap:10px;}
+.stop-card{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  position:relative;
+  animation:fadeUp .22s ease;
+}
+.stop-card.primeira{
+  border-color:var(--accent2);
+  background:rgba(0,229,160,0.03);
+}
+.stop-top-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.stop-badge-ordem{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:11px;
+  background:var(--border);color:var(--muted);
+  padding:2px 8px;border-radius:20px;
+  white-space:nowrap;flex-shrink:0;
+}
+.stop-card.primeira .stop-badge-ordem{
+  background:var(--accent2);color:#0d0f14;
+}
+.stop-cat-icon{font-size:16px;}
+
+.stop-info-main{display:flex;flex-direction:column;gap:3px;}
+.stop-name-title{font-weight:600;font-size:14px;color:var(--text);line-height:1.3;}
+.stop-addr-sub{font-size:11px;color:var(--muted);line-height:1.3;}
+.stop-distance-info{font-size:11px;color:var(--accent);font-weight:500;}
+
+.stop-actions-row{display:flex;gap:8px;align-items:center;}
+.btn-maps-direct{
+  flex:1;
+  background:var(--accent2);color:#0d0f14;
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:13px;letter-spacing:1px;
+  text-transform:uppercase;
+  border:none;padding:9px 10px;border-radius:8px;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:opacity .2s;
+}
+.btn-maps-direct:active{opacity:.85;}
+.btn-stop-delete{
+  background:rgba(255,71,87,0.1);color:var(--danger);
+  border:1px solid rgba(255,71,87,0.2);
+  padding:9px 12px;border-radius:8px;
+  cursor:pointer;font-size:13px;
+  transition:background .2s;
+}
+.btn-stop-delete:active{background:rgba(255,71,87,0.25);}
+
+/* EMPTY STATE */
+.empty-state{
+  display:flex;flex-direction:column;align-items:center;
+  padding:28px 0;gap:10px;text-align:center;
+}
+.empty-state .es-icon{font-size:44px;opacity:.35;}
+.empty-state .es-text{font-size:13px;color:var(--muted);line-height:1.5;max-width:220px;}
+
+/* FIELD / INPUTS */
+.field{margin-top:12px;}
+.field label{
+  display:block;font-size:10px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px;
+}
+input[type=text],input[type=number],input[type=email],
+input[type=tel],select,textarea{
+  width:100%;padding:11px 14px;
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:10px;color:var(--text);
+  font-family:'Barlow',sans-serif;font-size:14px;
+  transition:border-color .2s,box-shadow .2s;appearance:none;
+}
+input[type=text]:focus,input[type=number]:focus,
+input[type=email]:focus,input[type=tel]:focus,
+select:focus,textarea:focus{
+  outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(245,166,35,.12);
+}
+input::placeholder,textarea::placeholder{color:var(--muted);}
+select option{background:var(--surface2);}
+input[type=file]{
+  width:100%;padding:10px;
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:10px;color:var(--muted);
+  font-family:'Barlow',sans-serif;font-size:13px;cursor:pointer;
+}
+input[type=file]::file-selector-button{
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text);border-radius:6px;padding:5px 10px;
+  font-family:'Barlow',sans-serif;font-size:12px;
+  cursor:pointer;margin-right:10px;
+}
+
+/* BUTTONS */
+.btn{
+  width:100%;padding:13px;margin-top:13px;border:none;
+  border-radius:10px;font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:16px;letter-spacing:1.5px;
+  text-transform:uppercase;cursor:pointer;
+  transition:transform .1s,opacity .2s;
+}
+.btn:active{transform:scale(.98);}
+.btn-primary{background:var(--accent);color:#0d0f14;}
+.btn-primary:hover{opacity:.9;}
+.btn-success{background:var(--accent2);color:#0d0f14;}
+.btn-danger{background:var(--danger);color:#fff;}
+.btn-outline{
+  background:transparent;border:1px solid var(--border);color:var(--text);
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+
+/* FUEL METERS */
+.meter-row{display:flex;align-items:center;gap:10px;margin-top:14px;}
+.meter-label{
+  font-size:10px;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;color:var(--muted);width:58px;flex-shrink:0;
+}
+.meter-bar{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+.meter-fill{height:100%;border-radius:4px;transition:width .4s ease;width:0%;}
+.meter-value{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:14px;width:36px;text-align:right;color:var(--text);
+}
+input[type=range]{
+  width:100%;padding:0;border:none;background:transparent;margin-top:0;
+}
+
+/* OCCURRENCE GRID */
+.occ-type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px;}
+.occ-btn{
+  padding:12px 8px;background:var(--surface2);border:1px solid var(--border);
+  border-radius:10px;color:var(--muted);font-family:'Barlow',sans-serif;
+  font-size:12px;font-weight:500;cursor:pointer;text-align:center;transition:all .2s;
+}
+.occ-btn:hover,.occ-btn.selected{
+  border-color:var(--accent);color:var(--accent);background:rgba(245,166,35,.08);
+}
+.occ-btn .occ-icon{font-size:22px;display:block;margin-bottom:6px;}
+
+/* SUPPLIER LIST */
+.supplier-list{list-style:none;margin-top:4px;}
+.supplier-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 0;border-bottom:1px solid var(--border);
+}
+.supplier-item:last-child{border-bottom:none;}
+.supplier-name{display:flex;align-items:center;gap:10px;font-weight:500;font-size:14px;}
+.supplier-dot{width:8px;height:8px;background:var(--accent2);border-radius:50%;}
+.supplier-tag{
+  font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+  color:var(--accent2);background:rgba(0,229,160,.1);padding:3px 8px;border-radius:20px;
+}
+
+/* PROFILE */
+.avatar-area{
+  display:flex;flex-direction:column;align-items:center;
+  padding:18px 0 10px;gap:8px;
+}
+.avatar{
+  width:76px;height:76px;border-radius:50%;background:var(--surface2);
+  border:2px solid var(--accent);display:flex;
+  align-items:center;justify-content:center;font-size:34px;
+}
+.avatar-name{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:18px;letter-spacing:.5px;color:var(--muted);
+  font-style:italic;
+}
+
+/* BOTTOM NAV */
+.bottom{
+  position:fixed;bottom:0;width:100%;
+  background:var(--surface);border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;align-items:center;
+  padding:9px 0 13px;z-index:200;
+}
+.navBtn{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  cursor:pointer;padding:6px 10px;border-radius:10px;
+  transition:background .15s;border:none;background:transparent;
+}
+.navBtn:hover{background:var(--surface2);}
+.navBtn.active-nav .nav-label{color:var(--accent);}
+.nav-icon{font-size:21px;line-height:1;}
+.nav-label{
+  font-size:9px;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;color:var(--muted);transition:color .15s;
+}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:90px;left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--accent2);color:#0d0f14;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:14px;letter-spacing:1px;padding:10px 20px;
+  border-radius:30px;opacity:0;pointer-events:none;
+  transition:all .3s;z-index:500;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🚚</div>
+    Poupa<span>&</span>Cia
+  </div>
+  <div class="badge">PRO</div>
+</header>
+
+<div class="container">
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="page active">
+
+  <div class="live-panel">
+    <div class="live-info">
+      <div class="live-title">Poupa&amp;Cia Monitor</div>
+      <div class="live-clock" id="liveClock">00:00:00</div>
+    </div>
+    <div class="live-status">
+      <div class="pulse-dot"></div>
+      <span id="st-ef">Rastreador Desconectado</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <h2 id="st-entregas">0</h2>
+      <p>Entregas Concl.</p>
+    </div>
+    <div class="stat">
+      <h2 id="st-pendentes">0</h2>
+      <p>Restantes na Fila</p>
+    </div>
+    <div class="stat">
+      <h2><span id="st-km">—</span><small style="font-size:14px"> km</small></h2>
+      <p>Próxima Parada</p>
+    </div>
+    <div class="stat">
+      <h2><span id="st-status">OK</span></h2>
+      <p>Sistema</p>
+    </div>
+  </div>
+
+  <!-- BUSCA DE ENDEREÇOS MELHORADA -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">📋 Inserir Endereços de Entrega</div>
+    </div>
+
+    <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">
+      Busca rápida por categoria em Dourados
+    </div>
+    <div class="cat-grid">
+      <button class="cat-btn" id="cat-mercado" onclick="buscaCategoria('mercado','supermarket grocery market',this)">
+        <span class="cat-emoji">🏪</span>
+        <span class="cat-label"><strong>Mercados</strong>Supermercados</span>
+      </button>
+      <button class="cat-btn" id="cat-acougue" onclick="buscaCategoria('acougue','butcher',this)">
+        <span class="cat-emoji">🥩</span>
+        <span class="cat-label"><strong>Açougues</strong>Frigoríficos</span>
+      </button>
+      <button class="cat-btn" id="cat-conv" onclick="buscaCategoria('conv','convenience kiosk',this)">
+        <span class="cat-emoji">🍺</span>
+        <span class="cat-label"><strong>Conveniências</strong>Mercearias</span>
+      </button>
+      <button class="cat-btn" id="cat-lanch" onclick="buscaCategoria('lanch','restaurant fast_food bar cafe',this)">
+        <span class="cat-emoji">🍔</span>
+        <span class="cat-label"><strong>Restaurantes</strong>Lanchonetes</span>
+      </button>
+      <button class="cat-btn" id="cat-padaria" onclick="buscaCategoria('padaria','bakery',this)">
+        <span class="cat-emoji">🥖</span>
+        <span class="cat-label"><strong>Padarias</strong>Panificadoras</span>
+      </button>
+      <button class="cat-btn" id="cat-outro" onclick="buscaCategoria('outro','shop commercial retail',this)">
+        <span class="cat-emoji">🏬</span>
+        <span class="cat-label"><strong>Outros</strong>Comércios</span>
+      </button>
+    </div>
+
+    <div class="search-section">
+      <div class="search-section-title">🔍 Busca por nome ou endereço</div>
+      <div class="search-row">
+        <div class="search-wrap">
+          <input class="search-input" id="addrInput" type="text"
+            placeholder="Ex: Mercado Central, Rua Weimar..."
+            autocomplete="off"
+            onkeydown="if(event.key==='Enter')executarBusca()"
+            oninput="onSearchInput(this.value)">
+          <button class="search-clear" id="searchClear" onclick="clearSearchField()">✕</button>
+        </div>
+        <button class="btn-buscar" onclick="executarBusca()">Buscar</button>
+      </div>
+    </div>
+
+    <div class="results-panel" id="resultsPanel">
+      <div class="result-header">
+        <span id="resultTitle">Resultados em Dourados</span>
+        <span class="result-count" id="resultCount">0</span>
+      </div>
+      <div id="resultsList"></div>
+    </div>
+
+  </div>
+
+  <!-- FILEIRA DE ENTREGAS -->
+  <div class="fila-header">
+    <span>📑 Rota Otimizada — Mais Perto Primeiro</span>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span class="fila-count-badge" id="filaCountBadge">0 paradas</span>
+      <button class="btn-limpar-fila" id="btnLimparFila" onclick="limparFila()" style="display:none">Limpar</button>
+    </div>
+  </div>
+
+  <div class="stops-list" id="stopsList">
+    <div class="empty-state" id="emptyFilaState">
+      <div class="es-icon">📦</div>
+      <div class="es-text">Nenhum endereço lançado.<br>Busque um comércio acima para montar sua rota.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FROTA -->
+<div id="frota" class="page">
+  <div class="page-title">Controle <span>Frota</span></div>
+  <div class="card">
+    <div class="card-title">⛽ Níveis do Veículo</div>
+    <div class="meter-row">
+      <span class="meter-label">Combust.</span>
+      <div class="meter-bar">
+        <div class="meter-fill" id="fuelBar" style="background:var(--accent)"></div>
+      </div>
+      <span class="meter-value" id="fuelVal">0%</span>
+    </div>
+    <div class="meter-row">
+      <span class="meter-label">Arla 32</span>
+      <div class="meter-bar">
+        <div class="meter-fill" id="arlaBar" style="background:var(--accent2)"></div>
+      </div>
+      <span class="meter-value" id="arlaVal">0%</span>
+    </div>
+    <div class="field">
+      <label>Combustível (%)</label>
+      <input type="range" min="0" max="100" value="0" id="fuelSlider"
+        style="accent-color:var(--accent)"
+        oninput="updateMeter('fuelBar','fuelVal',this.value,'var(--accent)')">
+    </div>
+    <div class="field">
+      <label>Nível Arla 32 (%)</label>
+      <input type="range" min="0" max="100" value="0" id="arlaSlider"
+        style="accent-color:var(--accent2)"
+        oninput="updateMeter('arlaBar','arlaVal',this.value,'var(--accent2)')">
+    </div>
+    <div class="field">
+      <label>KM Atual do Veículo</label>
+      <input type="number" placeholder="ex: 142580" id="kmInput" min="0">
+    </div>
+    <div class="field">
+      <label>Placa do Veículo</label>
+      <input type="text" placeholder="ex: ABC-1D23" id="placaFrota" style="text-transform:uppercase">
+    </div>
+    <div class="field">
+      <label>Observações</label>
+      <textarea placeholder="Alguma anomalia, barulho, etc..." rows="3"
+        style="width:100%;padding:11px 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;resize:none;"></textarea>
+    </div>
+    <button class="btn btn-primary" onclick="showToast('✅ Registros de frota salvos!')">Salvar Registros</button>
+  </div>
+</div>
+
+<!-- OCORRÊNCIAS -->
+<div id="ocorrencias" class="page">
+  <div class="page-title">Registro de <span>Ocorrências</span></div>
+  <div class="card">
+    <div class="card-title">📦 Tipo de Ocorrência</div>
+    <div class="occ-type-grid">
+      <div class="occ-btn" onclick="selectOcc(this)">
+        <span class="occ-icon">📋</span>Canhoto Retido
+      </div>
+      <div class="occ-btn" onclick="selectOcc(this)">
+        <span class="occ-icon">💥</span>Produto Avariado
+      </div>
+      <div class="occ-btn" onclick="selectOcc(this)">
+        <span class="occ-icon">📉</span>Produto Faltante
+      </div>
+      <div class="occ-btn" onclick="selectOcc(this)">
+        <span class="occ-icon">⏰</span>Validade Próxima
+      </div>
+      <div class="occ-btn" onclick="selectOcc(this)">
+        <span class="occ-icon">🚫</span>Cliente Ausente
+      </div>
+      <div class="occ-btn" onclick="selectOcc(this)">
+        <span class="occ-icon">🔄</span>Devolução
+      </div>
+    </div>
+    <div class="field">
+      <label>Nº da NF / Pedido</label>
+      <input type="text" placeholder="ex: NF-00123">
+    </div>
+    <div class="field">
+      <label>Nome do Cliente</label>
+      <input type="text" placeholder="Nome ou razão social">
+    </div>
+    <div class="field">
+      <label>Descrição da Ocorrência</label>
+      <textarea placeholder="Descreva detalhes da ocorrência..." rows="3"
+        style="width:100%;padding:11px 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;resize:none;"></textarea>
+    </div>
+    <div class="field">
+      <label>Foto Comprobatória (opcional)</label>
+      <input type="file" accept="image/*" capture="environment">
+    </div>
+    <button class="btn btn-danger" onclick="showToast('⚠️ Ocorrência registrada!')">Registrar Ocorrência</button>
+  </div>
+</div>
+
+<!-- PERFIL -->
+<div id="perfil" class="page">
+  <div class="page-title">Meu <span>Perfil</span></div>
+  <div class="card">
+    <div class="avatar-area">
+      <div class="avatar">👤</div>
+      <div class="avatar-name">Não configurado</div>
+      <div style="font-size:11px;color:var(--muted);letter-spacing:1px;">Preencha seu perfil abaixo</div>
+    </div>
+    <div class="field">
+      <label>Nome Completo</label>
+      <input type="text" placeholder="Seu nome completo" id="pNome"
+        oninput="document.querySelector('.avatar-name').textContent=this.value||'Não configurado'">
+    </div>
+    <div class="field">
+      <label>CPF</label>
+      <input type="text" placeholder="000.000.000-00" maxlength="14">
+    </div>
+    <div class="field">
+      <label>CNH (número)</label>
+      <input type="text" placeholder="Número da habilitação">
+    </div>
+    <div class="field">
+      <label>Categoria CNH</label>
+      <select>
+        <option value="">Selecione...</option>
+        <option>A</option><option>B</option><option>C</option>
+        <option>D</option><option>E</option><option>AB</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Veículo / Modelo</label>
+      <input type="text" placeholder="ex: Fiat Fiorino 2025">
+    </div>
+    <div class="field">
+      <label>Placa do Veículo</label>
+      <input type="text" placeholder="ex: ABC-1D23" style="text-transform:uppercase">
+    </div>
+    <div class="field">
+      <label>Telefone de Contato</label>
+      <input type="tel" placeholder="(00) 90000-0000">
+    </div>
+    <div class="field">
+      <label>Foto da CNH / Documento</label>
+      <input type="file" accept="image/*,.pdf">
+    </div>
+    <button class="btn btn-primary" onclick="showToast('✅ Perfil salvo com sucesso!')">Salvar Perfil</button>
+  </div>
+</div>
+
+<!-- FORNECEDORES -->
+<div id="fornecedores" class="page">
+  <div class="page-title"><span>Fornecedores</span></div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">🏭 Cadastrar Fornecedor</div>
+    </div>
+    <div class="field">
+      <label>Razão Social / Nome</label>
+      <input type="text" id="fNome" placeholder="Nome do fornecedor">
+    </div>
+    <div class="field">
+      <label>CNPJ</label>
+      <input type="text" id="fCnpj" placeholder="00.000.000/0000-00" maxlength="18">
+    </div>
+    <div class="field">
+      <label>Telefone</label>
+      <input type="tel" id="fTel" placeholder="(00) 0000-0000">
+    </div>
+    <div class="field">
+      <label>Cidade / Estado</label>
+      <input type="text" id="fCidade" placeholder="ex: Dourados / MS">
+    </div>
+    <div class="field">
+      <label>Categoria</label>
+      <select id="fCat">
+        <option value="">Selecione...</option>
+        <option>Alimentos</option><option>Bebidas</option>
+        <option>Limpeza</option><option>Higiene</option><option>Outros</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" onclick="adicionarFornecedor()">+ Adicionar Fornecedor</button>
+  </div>
+  <div class="card" id="fornecedoresLista" style="display:none">
+    <div class="card-title">📋 Lista de Fornecedores</div>
+    <ul class="supplier-list" id="fList"></ul>
+  </div>
+</div>
+
+<!-- ENTREGA -->
+<div id="entrega" class="page">
+  <div class="page-title">Finalizar <span>Entrega</span></div>
+  <div class="card">
+    <div class="card-title">📷 Comprovante de Entrega</div>
+    <div class="field">
+      <label>Número da NF / Pedido</label>
+      <input type="text" placeholder="ex: NF-00456">
+    </div>
+    <div class="field">
+      <label>Nome do Cliente</label>
+      <input type="text" placeholder="Nome de quem recebeu">
+    </div>
+    <div class="field">
+      <label>Endereço de Entrega</label>
+      <input type="text" placeholder="Rua, número, bairro">
+    </div>
+    <div class="field">
+      <label>Foto do Comprovante / Canhoto</label>
+      <input type="file" accept="image/*" capture="environment">
+    </div>
+    <div class="field">
+      <label>Situação da Entrega</label>
+      <select>
+        <option value="">Selecione...</option>
+        <option>Entregue em mãos</option>
+        <option>Entregue na portaria</option>
+        <option>Entregue no depósito</option>
+        <option>Cliente ausente</option>
+        <option>Recusado pelo cliente</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Observação</label>
+      <textarea placeholder="Algum detalhe adicional..." rows="2"
+        style="width:100%;padding:11px 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;resize:none;"></textarea>
+    </div>
+    <button class="btn btn-success" onclick="finalizarEntrega()">✅ Finalizar Entrega</button>
+  </div>
+</div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom">
+  <button class="navBtn active-nav" onclick="abrir('dashboard',this)">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-label">Início</span>
+  </button>
+  <button class="navBtn" onclick="abrir('frota',this)">
+    <span class="nav-icon">🚚</span>
+    <span class="nav-label">Frota</span>
+  </button>
+  <button class="navBtn" onclick="abrir('ocorrencias',this)">
+    <span class="nav-icon">📦</span>
+    <span class="nav-label">Ocorr.</span>
+  </button>
+  <button class="navBtn" onclick="abrir('perfil',this)">
+    <span class="nav-icon">👤</span>
+    <span class="nav-label">Perfil</span>
+  </button>
+  <button class="navBtn" onclick="abrir('fornecedores',this)">
+    <span class="nav-icon">🏭</span>
+    <span class="nav-label">Fornec.</span>
+  </button>
+  <button class="navBtn" onclick="abrir('entrega',this)">
+    <span class="nav-icon">📷</span>
+    <span class="nav-label">Entrega</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ─── NAVEGAÇÃO DAS ABAS ─── */
+function abrir(id, btn) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+    p.style.display = 'none';
+  });
+  var target = document.getElementById(id);
+  if (target) {
+    target.classList.add('active');
+    target.style.display = 'block';
+  }
+  document.querySelectorAll('.navBtn').forEach(b => b.classList.remove('active-nav'));
+  if (btn) btn.classList.add('active-nav');
+}
+
+/* ─── CLOCK ─── */
+function startClock() {
+  setInterval(function() {
+    var now = new Date();
+    var h = String(now.getHours()).padStart(2,'0');
+    var m = String(now.getMinutes()).padStart(2,'0');
+    var s = String(now.getSeconds()).padStart(2,'0');
+    document.getElementById('liveClock').textContent = h+':'+m+':'+s;
+  }, 1000);
+}
+
+/* ─── RASTREAMENTO GPS CONTÍNUO (ALTA PRECISÃO) ─── */
+var userLatLng = null;
+var stopsArray = [];
+var DOURADOS_LAT = -22.2231;
+var DOURADOS_LON = -54.8120;
+
+function iniciarMonitoramentoGPS() {
+  if (navigator.geolocation) {
+    document.getElementById('st-ef').textContent = 'Buscando satélites...';
+    
+    // watchPosition garante leitura em tempo real e contínua do hardware de GPS
+    navigator.geolocation.watchPosition(
+      function(pos) {
+        userLatLng = [pos.coords.latitude, pos.coords.longitude];
+        document.getElementById('st-ef').textContent = '📡 GPS Alta Precisão';
+        document.getElementById('st-status').textContent = 'ONLINE';
+        
+        // Sempre recalcula e atualiza as distâncias na tela conforme você anda
+        if (stopsArray.length > 0) {
+          otimizarFila();
+          renderFila();
+        }
+      },
+      function(error) {
+        console.error("Erro GPS:", error);
+        document.getElementById('st-ef').textContent = '⚠️ Erro de Permissão GPS';
+        showToast('❌ Ligue a Localização do celular e permita o acesso!');
+      },
+      {
+        enableHighAccuracy: true, // Força uso de hardware GPS integrado ao invés de Wi-Fi estimado
+        timeout: 5000,            // Resposta rápida do sensor
+        maximumAge: 0             // Bloqueia posições antigas em cache
+      }
+    );
+  } else {
+    document.getElementById('st-ef').textContent = '⚠️ GPS não suportado';
+  }
+}
+
+/* ─── SISTEMA DE BUSCA AMPLIADO (TODOS OS COMÉRCIOS) ─── */
+var catAtiva = null;
+var CAT_ICONS = {
+  'supermercado':'🏪', 'mercado':'🏪', 'super':'🏪', 'mercantil':'🏪', 'atacadão':'🏪', 'atacado':'🏪',
+  'açougue':'🥩', 'acougue':'🥩', 'frigorífico':'🥩', 'frigorifico':'🥩', 'casa de carnes':'🥩',
+  'conveniência':'🍺', 'conveniencia':'🍺', 'mercearia':'🍺', 'bebidas':'🍺', 'distribuidora':'🍺',
+  'lanchonete':'🍔', 'restaurante':'🍔', 'bar':'🍺', 'pizzaria':'🍕', 'gourmet':'🍔', 'churrascaria':'🥩',
+  'padaria':'🥖', 'panificadora':'🥖', 'confeitaria':'🥖',
+  'farmácia':'💊', 'farmacia':'💊', 'drogaria':'💊',
+  'posto':'⛽', 'combustível':'⛽', 'auto':'⛽',
+  'hortifruti':'🥦', 'verdura':'🥦', 'frutas':'🥦',
+  'default':'🏬'
+};
+
+function getIconForName(name) {
+  var lower = (name || '').toLowerCase();
+  for (var key in CAT_ICONS) {
+    if (lower.indexOf(key) >= 0) return CAT_ICONS[key];
+  }
+  return CAT_ICONS['default'];
+}
+
+function buscaCategoria(catId, termos, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('ativa'));
+  catAtiva = catId;
+  btn.classList.add('ativa');
+
+  // Busca baseada em palavras-chave estruturadas do OpenStreetMap
+  document.getElementById('addrInput').value = btn.querySelector('strong').textContent;
+  document.getElementById('searchClear').style.display = 'block';
+  
+  mostrarLoadingResultados();
+  
+  // Executa varredura por tags estruturadas do mapa limitadas à caixa de Dourados
+  buscarNominatimAvançado(termos, true);
+}
+
+function onSearchInput(val) {
+  document.getElementById('searchClear').style.display = val ? 'block' : 'none';
+  if (val) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('ativa'));
+    catAtiva = null;
+  }
+}
+
+function clearSearchField() {
+  document.getElementById('addrInput').value = '';
+  document.getElementById('searchClear').style.display = 'none';
+  document.getElementById('resultsPanel').classList.remove('aberto');
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('ativa'));
+  catAtiva = null;
+}
+
+function executarBusca() {
+  var val = document.getElementById('addrInput').value.trim();
+  if (!val || val.length < 2) {
+    showToast('⚠️ Digite ao menos 2 caracteres');
+    return;
+  }
+  mostrarLoadingResultados();
+  buscarNominatimAvançado(val, false);
+}
+
+function mostrarLoadingResultados() {
+  var panel = document.getElementById('resultsPanel');
+  var list = document.getElementById('resultsList');
+  panel.classList.add('aberto');
+  document.getElementById('resultTitle').textContent = 'Varrendo Dourados-MS...';
+  document.getElementById('resultCount').textContent = '...';
+  list.innerHTML = '<div class="result-loading"><span class="result-spinner"></span>Buscando comércios locais...</div>';
+}
+
+function buscarNominatimAvançado(query, isCategory) {
+  // Caixa delimitadora rígida (Bounding Box) englobando toda a zona urbana e arredores de Dourados/MS
+  // Formato: viewbox=lon_min,lat_min,lon_max,lat_max
+  var viewbox = '-54.8900,-22.2800,-54.7300,-22.1400';
+  
+  var url = 'https://nominatim.openstreetmap.org/search'
+    + '?format=json'
+    + '&addressdetails=1'
+    + '&limit=25' // Retorna mais opções para filtrar
+    + '&countrycodes=br'
+    + '&viewbox=' + viewbox
+    + '&bounded=1'; // Força o buscador a focar estritamente dentro de Dourados
+    
+  if (isCategory) {
+    // Se for categoria rápida, pesquisa as tags diretas do mapa para achar até comércios sem nome óbvio
+    url += '&q=' + encodeURIComponent(query);
+  } else {
+    // Se for busca digitada, combina o termo com a cidade para refinar
+    url += '&q=' + encodeURIComponent(query + ' Dourados');
+  }
+
+  fetch(url, {
+    headers: {
+      'Accept-Language': 'pt-BR',
+      'User-Agent': 'PoupaCiaDeliveryPro/3.0 (Georouting Hub)'
+    }
+  })
+  .then(r => r.json())
+  .then(data => {
+    renderResultadosOtimizados(data);
+  })
+  .catch(() => {
+    document.getElementById('resultsList').innerHTML =
+      '<div class="result-empty">⚠️ Falha de rede ao escanear mapa.</div>';
+    document.getElementById('resultCount').textContent = '0';
+  });
+}
+
+function renderResultadosOtimizados(data) {
+  var list = document.getElementById('resultsList');
+  document.getElementById('resultTitle').textContent = 'Comércios Encontrados';
+
+  if (!data || !data.length) {
+    list.innerHTML = '<div class="result-empty">😕 Nenhum comércio mapeado com esse termo.<br><small style="color:var(--muted)">Tente digitar o nome exato ou parte da rua.</small></div>';
+    document.getElementById('resultCount').textContent = '0';
+    return;
+  }
+
+  // Remove resultados duplicados ou fora da lógica de entrega urbana
+  var filtrados = data.filter(item => {
+    var tipo = item.type || '';
+    var classe = item.class || '';
+    // Ignora bairros inteiros, rodovias longas ou divisas administrativas na lista de seleção
+    return tipo !== 'administrative' && tipo !== 'suburb' && classe !== 'boundary';
+  });
+
+  document.getElementById('resultCount').textContent = filtrados.length;
+
+  list.innerHTML = '';
+  filtrados.forEach(item => {
+    var lat = parseFloat(item.lat);
+    var lon = parseFloat(item.lon);
+    var parts = (item.display_name || '').split(',');
+    
+    // Nome do comércio amigável
+    var nome = parts[0].trim();
+    
+    // Tratamento e limpeza do endereço (Rua, Número, Bairro)
+    var addr = '';
+    if (item.address) {
+      var a = item.address;
+      var rua = a.road || a.pedestrian || '';
+      var num = a.house_number || '';
+      var bairro = a.suburb || a.neighbourhood || a.industrial || '';
+      addr = [rua + (num ? ' ' + num : ''), bairro].filter(Boolean).join(', ');
+    }
+    if (!addr) {
+      addr = parts.slice(1, 3).join(',').trim();
+    }
+
+    var icon = getIconForName(nome);
+    var jaTemNaFila = stopsArray.some(s => s.lat === lat && s.lon === lon);
+
+    var div = document.createElement('div');
+    div.className = 'result-item';
+    div.innerHTML =
+      '<div class="result-icon">' + icon + '</div>' +
+      '<div class="result-info">' +
+        '<div class="result-name">' + nome + '</div>' +
+        '<div class="result-addr">' + (addr || 'Dourados - MS') + '</div>' +
+      '</div>' +
+      (jaTemNaFila
+        ? '<div class="already-badge">Na fila</div>'
+        : '<button class="result-add-btn" onclick="adicionarParada(' + lat + ',' + lon + ',\'' + escaparStr(nome) + '\',\'' + escaparStr(addr) + '\',\'' + icon + '\',this)">+ Rota</button>'
+      );
+    list.appendChild(div);
+  });
+}
+
+function escaparStr(str) {
+  return (str || '').replace(/'/g, "\\'").replace(/"/g, '\\"').replace(/\n/g, ' ');
+}
+
+/* ─── ADICIONAR PARADA À FILA ─── */
+function adicionarParada(lat, lon, nome, addr, icon, btnEl) {
+  if (stopsArray.some(s => s.lat === lat && s.lon === lon)) {
+    showToast('⚠️ Já está na fileira!');
+    return;
+  }
+  stopsArray.push({ lat:lat, lon:lon, name:nome, addr:addr, icon:icon||'🏬' });
+  if (btnEl) {
+    btnEl.outerHTML = '<div class="already-badge">Na fila</div>';
+  }
+  otimizarFila();
+  renderFila();
+  showToast('📍 Adicionado à rota!');
+}
+
+/* ─── HAVERSINE (CÁLCULO MATEMÁTICO DE TRAJETÓRIA) ─── */
+function haversine(from, to) {
+  var R = 6371; // Raio do planeta Terra em KM
+  var dLat = (to[0]-from[0])*Math.PI/180;
+  var dLon = (to[1]-from[1])*Math.PI/180;
+  var a = Math.sin(dLat/2)*Math.sin(dLat/2) +
+    Math.cos(from[0]*Math.PI/180)*Math.cos(to[0]*Math.PI/180)*
+    Math.sin(dLon/2)*Math.sin(dLon/2);
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+
+/* ─── ROTEIRIZAÇÃO OTIMIZADA: NEAREST NEIGHBOR ─── */
+function otimizarFila() {
+  if (!stopsArray.length) return;
+  // Define o ponto inicial usando a sua posição real de GPS, se indisponível usa o centro de Dourados
+  var origem = userLatLng || [DOURADOS_LAT, DOURADOS_LON];
+  var copia = stopsArray.slice();
+  var resultado = [];
+  var pontoCorrente = origem;
+
+  while (copia.length) {
+    var idx = 0;
+    var menorDistancia = Infinity;
+    
+    for (var i = 0; i < copia.length; i++) {
+      var d = haversine(pontoCorrente, [copia[i].lat, copia[i].lon]);
+      if (d < menorDistancia) { 
+        menorDistancia = d; 
+        idx = i; 
+      }
+    }
+    
+    copia[idx].distancia = menorDistancia;
+    resultado.push(copia.splice(idx,1)[0]);
+    // Avança o ponto de partida do próximo cálculo para a parada atual (Logística Encadeada)
+    pontoCorrente = [resultado[resultado.length-1].lat, resultado[resultado.length-1].lon];
+  }
+  stopsArray = resultado;
+}
+
+/* ─── RENDERIZAR FILA DE PARADAS ─── */
+function renderFila() {
+  var container = document.getElementById('stopsList');
+  var badge = document.getElementById('filaCountBadge');
+  var btnLimpar = document.getElementById('btnLimparFila');
+  container.innerHTML = '';
+
+  if (!stopsArray.length) {
+    container.innerHTML =
+      '<div class="empty-state" id="emptyFilaState">' +
+        '<div class="es-icon">📦</div>' +
+        '<div class="es-text">Nenhum endereço lançado.<br>Busque um comércio acima para montar sua rota.</div>' +
+      '</div>';
+    badge.textContent = '0 paradas';
+    btnLimpar.style.display = 'none';
+    document.getElementById('st-pendentes').textContent = '0';
+    document.getElementById('st-km').textContent = '—';
+    return;
+  }
+
+  badge.textContent = stopsArray.length + ' parada' + (stopsArray.length>1?'s':'');
+  btnLimpar.style.display = 'block';
+  document.getElementById('st-pendentes').textContent = stopsArray.length;
+  
+  if (stopsArray[0].distancia !== undefined) {
+    document.getElementById('st-km').textContent = stopsArray[0].distancia.toFixed(1);
+  }
+
+  stopsArray.forEach((stop, index) => {
+    var isPrimeira = (index === 0);
+    var distText = stop.distancia !== undefined
+      ? stop.distancia.toFixed(1) + ' km de você'
+      : 'Calculando...';
+
+    var card = document.createElement('div');
+    card.className = 'stop-card' + (isPrimeira ? ' primeira' : '');
+
+    card.innerHTML =
+      '<div class="stop-top-row">' +
+        '<div class="stop-badge-ordem">' +
+          (isPrimeira ? '🔥 PRÓXIMA ENTREGA' : 'Parada ' + (index+1)) +
+        '</div>' +
+        '<span class="stop-cat-icon">' + stop.icon + '</span>' +
+      '</div>' +
+      '<div class="stop-info-main">' +
+        '<div class="stop-name-title">' + stop.name + '</div>' +
+        (stop.addr ? '<div class="stop-addr-sub">' + stop.addr + '</div>' : '') +
+        '<div class="stop-distance-info">📍 ' + distText + '</div>' +
+      '</div>' +
+      '<div class="stop-actions-row">' +
+        '<button class="btn-maps-direct" onclick="abrirMaps(' + stop.lat + ',' + stop.lon + ')">' +
+          '🗺️ Rota no Google Maps' +
+        '</button>' +
+        '<button class="btn-stop-delete" onclick="removerParada(' + index + ')">✕</button>' +
+      '</div>';
+
+    container.appendChild(card);
+  });
+}
+
+function removerParada(index) {
+  stopsArray.splice(index, 1);
+  otimizarFila();
+  renderFila();
+  var val = document.getElementById('addrInput').value.trim();
+  if (val && document.getElementById('resultsPanel').classList.contains('aberto')) {
+    executarBusca();
+  }
+  showToast('🗑️ Parada removida');
+}
+
+function limparFila() {
+  stopsArray = [];
+  renderFila();
+  showToast('🗑️ Rota limpa');
+}
+
+function abrirMaps(lat, lon) {
+  window.open(
+    'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lon + '&travelmode=driving',
+    '_blank'
+  );
+}
+
+/* ─── CONTROLE DE MEDIDORES DA FROTA ─── */
+function updateMeter(barId, valId, val, color) {
+  document.getElementById(barId).style.width = val + '%';
+  document.getElementById(barId).style.background = color;
+  document.getElementById(valId).textContent = val + '%';
+}
+
+/* ─── SELEÇÃO DE OCORRÊNCIAS ─── */
+function selectOcc(el) {
+  document.querySelectorAll('.occ-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+/* ─── GESTÃO DE FORNECEDORES ─── */
+var fornecedores = [];
+function adicionarFornecedor() {
+  var nome = document.getElementById('fNome').value.trim();
+  if (!nome) { showToast('⚠️ Informe o nome do fornecedor'); return; }
+  fornecedores.push({
+    nome: nome,
+    cnpj: document.getElementById('fCnpj').value,
+    tel: document.getElementById('fTel').value,
+    cidade: document.getElementById('fCidade').value,
+    cat: document.getElementById('fCat').value
+  });
+  renderFornecedores();
+  ['fNome','fCnpj','fTel','fCidade'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('fCat').value = '';
+  showToast('✅ Fornecedor adicionado!');
+}
+
+function renderFornecedores() {
+  var lista = document.getElementById('fList');
+  var card = document.getElementById('fornecedoresLista');
+  lista.innerHTML = '';
+  fornecedores.forEach(f => {
+    var li = document.createElement('li');
+    li.className = 'supplier-item';
+    li.innerHTML =
+      '<div class="supplier-name">' +
+        '<div class="supplier-dot"></div>' +
+        '<div>' +
+          '<div style="font-size:14px;font-weight:500">' + f.nome + '</div>' +
+          (f.cidade ? '<div style="font-size:11px;color:var(--muted)">' + f.cidade + '</div>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="supplier-tag">' + (f.cat || 'Ativo') + '</div>';
+    lista.appendChild(li);
+  });
+  card.style.display = fornecedores.length ? 'block' : 'none';
+}
+
+/* ─── FINALIZAR ENTREGA ─── */
+var totalEntregas = 0;
+function finalizarEntrega() {
+  totalEntregas++;
+  document.getElementById('st-entregas').textContent = totalEntregas;
+  showToast('✅ Entrega #' + totalEntregas + ' registrada!');
+}
+
+/* ─── TOAST NOTIFICAÇÕES ─── */
+var toastTimer;
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* ─── DISPARO INICIAL ─── */
+window.addEventListener('DOMContentLoaded', () => {
+  startClock();
+  iniciarMonitoramentoGPS();
+});
+</script>
+</body>
+</html>
